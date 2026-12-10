@@ -6,7 +6,7 @@ import { waLink } from "@/lib/site";
 export function WhatsAppFloat() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.location.pathname !== "/" || window.scrollY > 500);
+    const on = () => setShow(window.location.pathname !== "/" || window.scrollY > window.innerHeight * 0.9);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);

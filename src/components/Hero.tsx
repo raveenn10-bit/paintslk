@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Snowfall } from "./xmas/Snowfall";
 import { FairyLights } from "./xmas/FairyLights";
 import { useChristmas } from "./xmas/Seasonal";
+import { SantaIntro } from "./xmas/SantaIntro";
 
 type Slide = {
   word: string;
@@ -184,14 +185,15 @@ export function Hero() {
       {xmas && (
         <>
           <Snowfall paused={!playing} density={90} className="z-[15]" />
+          <SantaIntro />
           <FairyLights bulbs={34} className="absolute inset-x-0 top-[68px] z-[25] text-white sm:top-[72px]" />
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="absolute left-1/2 top-[118px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-md"
+            className="absolute left-1/2 top-[118px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] backdrop-blur-md sm:text-[11px]"
           >
-            <span className="text-shimmer">✦ Merry Christmas · Festive offers island-wide ✦</span>
+            <span className="text-shimmer">✦ Merry Christmas<span className="hidden sm:inline"> · Festive offers island-wide</span> ✦</span>
           </motion.div>
         </>
       )}
@@ -209,8 +211,8 @@ export function Hero() {
           >
             <motion.h1
               aria-hidden
-              style={{ x: textX, y: textY }}
-              className="pointer-events-none absolute z-10 select-none whitespace-nowrap font-sans text-[clamp(3.6rem,13vw,12rem)] font-black uppercase leading-none tracking-[-0.04em] text-white max-md:-translate-y-16"
+              style={{ x: textX, y: textY, ["--fs" as string]: `${Math.min(27, 104 / (slide.word.length * 0.72))}vw` }}
+              className="pointer-events-none absolute z-10 select-none whitespace-nowrap font-sans text-[length:var(--fs)] font-black uppercase leading-none tracking-[-0.04em] text-white max-md:-translate-y-10 md:text-[clamp(3.6rem,13vw,12rem)]"
               variants={{
                 enter: (d: number) => (reduce ? { opacity: 0 } : { y: d * 160, opacity: 0 }),
                 center: { y: 0, opacity: 1, transition: { duration: DURATION, ease: EASE } },
@@ -221,7 +223,7 @@ export function Hero() {
             </motion.h1>
 
             <motion.div
-              className="relative z-20 aspect-[16/9] w-[min(118vw,1150px)] max-md:w-[185vw] max-md:-translate-y-16"
+              className="relative z-20 aspect-[16/9] w-[min(132vw,1320px)] max-md:w-[300vw] max-md:-translate-y-10"
               style={{ x: packX, y: packY }}
               variants={{
                 enter: (d: number) => vertical(d),
@@ -239,7 +241,7 @@ export function Hero() {
                   alt={slide.alt}
                   fill
                   priority={index === 0}
-                  sizes="(max-width: 768px) 185vw, 1150px"
+                  sizes="(max-width: 768px) 300vw, 1320px"
                   className="object-cover"
                   style={{
                     WebkitMaskImage: "radial-gradient(ellipse 27% 47% at 50% 52%, #000 62%, transparent 100%)",
