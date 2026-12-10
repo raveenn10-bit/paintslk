@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f2ec;
-  --color-paper-2: #efe8df;
+  --color-paper: #f7f6f3;
+  --color-paper-2: #efede8;
   --color-ink: #151311;
   --color-ink-2: #3b3631;
   --color-mute: #6b635b;
-  --color-line: #ddd4c8;
+  --color-line: #e2dfd8;
   --color-accent: #c8361c;
   --color-accent-2: #a62a14;
   --color-gold: #a16207;
   --color-sage: #c8d6cf;
 
-  --font-display: "Cormorant", "Times New Roman", serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -48,7 +48,7 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-mute; }
-  .display { @apply font-display font-medium leading-[0.95] tracking-[-0.01em]; }
+  .display { @apply font-display font-extrabold leading-[1.05] tracking-[-0.035em]; }
   .btn-ink { @apply btn bg-ink text-paper hover:bg-accent; }
   .btn-accent { @apply btn bg-accent text-white hover:bg-accent-2; }
   .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper; }

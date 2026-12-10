@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import { motion } from "motion/react";
 import { ProductCard } from "./ProductCard";
 import { brands, collections, getCollection, inBrand, inCollection, products } from "@/lib/catalog";
@@ -90,8 +90,13 @@ export function ShopClient() {
     <div className="container-x pb-10 pt-10 sm:pt-16">
       <header className="border-b border-line pb-8">
         <p className="eyebrow">Shop</p>
-        <h1 className="display mt-2 text-6xl sm:text-8xl">{col?.title ?? (b || "All products")}</h1>
+        <h1 className="display mt-2 text-4xl sm:text-6xl">{col?.title ?? (b || "All products")}</h1>
         {col && <p className="mt-3 text-ink-2">{col.blurb}</p>}
+        <label className="relative mt-6 block max-w-xl">
+          <span className="sr-only">Search products</span>
+          <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-mute" />
+          <input key={q} defaultValue={q} autoFocus={!c && !b && !q} onKeyDown={(e) => e.key === "Enter" && set("q", (e.target as HTMLInputElement).value.trim())} onBlur={(e) => e.target.value.trim() !== q && set("q", e.target.value.trim())} placeholder="Search paints, brands, tools…" className="field rounded-full pl-11" />
+        </label>
       </header>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[230px_1fr]">
@@ -118,7 +123,7 @@ export function ShopClient() {
 
           {list.length === 0 ? (
             <div className="py-24 text-center">
-              <p className="display text-4xl">No products match.</p>
+              <p className="display text-2xl">No products match.</p>
               <button onClick={() => router.replace(pathname)} className="btn-ink mt-6">Clear filters</button>
             </div>
           ) : (
@@ -144,7 +149,7 @@ export function ShopClient() {
           <button className="absolute inset-0 bg-ink/40" aria-label="Close filters" onClick={() => setFiltersOpen(false)} />
           <div className="absolute inset-x-0 bottom-0 max-h-[85svh] overflow-y-auto rounded-t-3xl bg-paper p-6">
             <div className="mb-6 flex items-center justify-between">
-              <p className="display text-3xl">Filters</p>
+              <p className="display text-xl">Filters</p>
               <button onClick={() => setFiltersOpen(false)} className="grid size-11 place-items-center rounded-full" aria-label="Close filters"><X className="size-5" /></button>
             </div>
             {Filters}

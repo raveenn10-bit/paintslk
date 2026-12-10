@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/montserrat";
-import "@fontsource/cormorant/500.css";
-import "@fontsource/cormorant/600.css";
-import "@fontsource/cormorant/500-italic.css";
 import "./globals.css";
 import { CartProvider } from "@/components/cart";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ScrollProgress } from "@/components/LiveBits";
+import { SantaTour } from "@/components/xmas/SantaTour";
 
 
 export const metadata: Metadata = {
@@ -32,6 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CartDrawer />
           <WhatsAppFloat />
+          <ScrollProgress />
+          <SantaTour />
         </CartProvider>
       </body>
     </html>

@@ -14,7 +14,7 @@ export function Footer() {
       <div className="container-x py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <p className="display text-5xl sm:text-6xl">Say goodbye to the hardware queue.</p>
+            <p className="display text-3xl sm:text-4xl">Say goodbye to the hardware queue.</p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">
               Paints.lk brings Sri Lanka&apos;s trusted paint brands to your door — with honest advice, fair prices and island-wide delivery.
             </p>
@@ -45,6 +45,7 @@ export function Footer() {
               <li><Link href="/about" className="text-paper/80 hover:text-white">About us</Link></li>
               <li><Link href="/contact" className="text-paper/80 hover:text-white">Contact</Link></li>
               <li><Link href="/colour-studio" className="text-paper/80 hover:text-white">Colour studio</Link></li>
+              <li><a href={site.maps} target="_blank" rel="noopener noreferrer" className="text-paper/80 hover:text-white">{site.address}</a></li>
               <li><a href={site.facebook} target="_blank" rel="noopener noreferrer" className="text-paper/80 hover:text-white">Facebook</a></li>
             </ul>
             <div className="mt-8 inline-flex items-center gap-3 rounded-xl bg-paper px-4 py-3">
@@ -58,7 +59,6 @@ export function Footer() {
           <p>Prices in LKR and subject to stock availability.</p>
         </div>
       </div>
-      <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap px-4 pb-2 text-center text-[22vw] leading-[0.8] text-paper/[0.04]">paints.lk</p>
     </footer>
   );
 }

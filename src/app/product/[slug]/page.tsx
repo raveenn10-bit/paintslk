@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <ProductGallery images={p.images} name={p.name} discount={p.discount} />
         <div className="lg:pt-6">
           <p className="eyebrow">{displayBrand(p.brand)} · {p.sku}</p>
-          <h1 className="display mt-3 text-5xl sm:text-6xl">{p.name}</h1>
+          <h1 className="display mt-3 text-3xl sm:text-4xl">{p.name}</h1>
           <ProductBuy p={p} />
           <div className="mt-10 grid grid-cols-3 gap-3 border-y border-line py-6 text-center text-xs">
             <div><Truck className="mx-auto mb-2 size-5 text-accent" strokeWidth={1.5} />Island-wide delivery</div>
@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {rel.length > 0 && (
         <section className="mt-24">
-          <h2 className="display text-4xl sm:text-5xl">You may also need</h2>
+          <h2 className="display text-2xl sm:text-3xl">You may also need</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
             {rel.map((r) => <ProductCard key={r.id} p={r} />)}
           </div>

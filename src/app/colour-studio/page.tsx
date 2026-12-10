@@ -8,11 +8,11 @@ export default function Page() {
   return (
     <div className="container-x pt-10 sm:pt-16">
       <p className="eyebrow">Colour studio</p>
-      <h1 className="display mt-2 max-w-4xl text-6xl sm:text-8xl">See it on the wall first.</h1>
+      <h1 className="display mt-2 max-w-4xl text-4xl sm:text-6xl">See it on the wall first.</h1>
       <ColourStudio />
       <section id="calculator" className="mt-24 scroll-mt-28">
         <p className="eyebrow">Paint calculator</p>
-        <h2 className="display mt-2 text-5xl sm:text-6xl">How much paint do I need?</h2>
+        <h2 className="display mt-2 text-3xl sm:text-4xl">How much paint do I need?</h2>
         <PaintCalculator />
       </section>
     </div>

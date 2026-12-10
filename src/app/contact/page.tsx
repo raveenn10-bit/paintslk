@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Facebook, MessageCircle, Phone } from "lucide-react";
+import { Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site, waLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Call or WhatsApp Paints.lk on +94 76 674 8648." };
+export const metadata: Metadata = { title: "Contact", description: `Call or WhatsApp Paints.lk on ${site.phone}. ${site.address}.` };
 
 export default function Contact() {
   const cards = [
-    { icon: MessageCircle, title: "WhatsApp", text: "Fastest reply — send photos, get quotes", cta: "Start chat", href: waLink("Hi Paints.lk!"), ext: true },
+    { icon: MessageCircle, title: "WhatsApp", text: "Send photos, get quotes and order", cta: "Start chat", href: waLink("Hi Paints.lk!"), ext: true },
     { icon: Phone, title: "Hotline", text: site.phone, cta: "Call now", href: site.phoneHref, ext: false },
-    { icon: Facebook, title: "Facebook", text: "Offers, projects and new arrivals", cta: "Follow us", href: site.facebook, ext: true },
+    { icon: MapPin, title: "Visit us", text: site.address, cta: "Get directions", href: site.maps, ext: true },
+    { icon: Facebook, title: "Facebook", text: "Offers and new arrivals", cta: "Follow us", href: site.facebook, ext: true },
   ];
   return (
     <div className="container-x pt-10 sm:pt-16">
-      <p className="eyebrow">Contact</p>
-      <h1 className="display mt-2 max-w-4xl text-6xl sm:text-8xl">Talk to a real painter.</h1>
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
+      <p className="eyebrow text-accent">Contact</p>
+      <h1 className="display mt-2 max-w-3xl text-4xl sm:text-6xl">Talk to a real painter.</h1>
+      <p className="mt-4 max-w-xl text-ink-2">{site.company} · Island-wide delivery across Sri Lanka.</p>
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {cards.map(({ icon: Icon, ...c }) => (
-          <a key={c.title} href={c.href} {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex min-h-64 flex-col rounded-3xl border border-line bg-white/60 p-8 transition-colors hover:border-ink hover:bg-ink hover:text-paper">
-            <Icon className="size-7 text-accent" strokeWidth={1.5} />
-            <p className="display mt-6 text-4xl">{c.title}</p>
-            <p className="mt-2 text-sm text-mute group-hover:text-paper/70">{c.text}</p>
-            <span className="mt-auto pt-6 text-sm font-semibold underline-offset-4 group-hover:underline">{c.cta} →</span>
+          <a key={c.title} href={c.href} {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex min-h-48 flex-col rounded-2xl border border-line bg-white p-5 transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:p-7">
+            <Icon className="size-6 text-accent" strokeWidth={1.75} />
+            <p className="mt-5 text-lg font-extrabold">{c.title}</p>
+            <p className="mt-1 text-sm text-mute group-hover:text-paper/70">{c.text}</p>
+            <span className="mt-auto pt-5 text-sm font-semibold">{c.cta} →</span>
           </a>
         ))}
+      </div>
+      <div className="mt-6 overflow-hidden rounded-2xl border border-line">
+        <iframe title="Paints.lk location map" src={site.mapEmbed} className="h-[360px] w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </div>
     </div>
   );

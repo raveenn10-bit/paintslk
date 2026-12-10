@@ -56,7 +56,7 @@ export function PaintCalculator() {
       </div>
       <div className="flex flex-col rounded-3xl bg-ink p-8 text-paper">
         <p className="eyebrow text-paper/50">You&apos;ll need about</p>
-        <p className="display mt-2 text-8xl tabular-nums">{r.litres.toFixed(1)}<span className="text-4xl"> L</span></p>
+        <p className="display mt-2 text-6xl tabular-nums">{r.litres.toFixed(1)}<span className="text-4xl"> L</span></p>
         <p className="mt-2 text-sm text-paper/70">For {Math.round(r.net)} sq ft ({r.m2.toFixed(1)} m²) of wall, {coats} coat{coats > 1 ? "s" : ""}, incl. 10% extra.</p>
         {r.packs.length > 0 && <p className="mt-6 text-sm">Suggested tins: <strong>{r.packs.join(" + ")}</strong></p>}
         <a className="btn mt-auto bg-paper pt-0 text-ink hover:bg-accent hover:text-white" style={{ marginTop: "2rem" }} target="_blank" rel="noopener noreferrer"

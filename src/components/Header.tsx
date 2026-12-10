@@ -10,7 +10,7 @@ import { useCart } from "./cart";
 import { GiftBurst } from "./xmas/GiftBurst";
 import { useChristmas } from "./xmas/Seasonal";
 import { collections } from "@/lib/catalog";
-import { site } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 const nav = [
   { href: "/shop", label: "Shop all" },
@@ -97,7 +97,7 @@ export function Header() {
             ))}
           </nav>
 
-          <form onSubmit={submit} className={`ml-auto hidden w-full max-w-xs md:block ${home ? "lg:hidden xl:block xl:max-w-[220px]" : ""}`} role="search">
+          <form onSubmit={submit} className="ml-auto hidden w-full max-w-[240px] md:block lg:hidden 2xl:block" role="search">
             <label className="relative block">
               <span className="sr-only">Search products</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-mute" />
@@ -105,6 +105,12 @@ export function Header() {
             </label>
           </form>
 
+          <Link href="/shop" aria-label="Search products" className={`ml-auto hidden size-11 place-items-center rounded-full transition-colors lg:grid 2xl:hidden ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"}`}>
+            <Search className="size-[18px]" />
+          </Link>
+          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors lg:flex ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
+            <Phone className="size-4" /> WhatsApp
+          </a>
           <button onClick={() => setOpen(true)} className={`relative ml-auto grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
             <ShoppingBag className="size-[18px]" />
             <GiftBurst count={count} />
@@ -115,6 +121,20 @@ export function Header() {
             )}
           </button>
         </div>
+
+        {!overlay && (
+          <nav aria-label="Categories" className="border-t border-line/70">
+            <div className="container-x flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <Link href="/shop" className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold hover:bg-paper-2">All products</Link>
+              {collections.map((c) => (
+                <Link key={c.slug} href={`/shop?c=${c.slug}`} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink">
+                  <span className="size-2.5 rounded-full" style={{ background: c.swatch }} />
+                  {c.title}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
 
         <AnimatePresence>
           {mega && (
@@ -165,7 +185,7 @@ export function Header() {
               </form>
               <nav className="mt-4 px-5" aria-label="Mobile">
                 {nav.map((n) => (
-                  <Link key={n.href} href={n.href} className="display block border-b border-line py-3 text-3xl">{n.label}</Link>
+                  <Link key={n.href} href={n.href} className="display block border-b border-line py-3 text-xl">{n.label}</Link>
                 ))}
                 <p className="eyebrow mt-6 mb-2">Collections</p>
                 {collections.map((c) => (

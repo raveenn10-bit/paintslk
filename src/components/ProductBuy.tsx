@@ -19,7 +19,7 @@ export function ProductBuy({ p }: { p: Product }) {
     <div className="mt-6">
       <div className="flex flex-wrap items-baseline gap-3">
         {variable && !isBase && <span className="text-sm text-mute">Price on confirmation · range</span>}
-        <span className="display text-4xl">
+        <span className="display text-2xl">
           {variable && !isBase ? `${formatLKR(p.min)} – ${formatLKR(p.max)}` : formatLKR(p.price)}
         </span>
         {isBase && p.regular > p.price && <s className="text-mute">{formatLKR(p.regular)}</s>}

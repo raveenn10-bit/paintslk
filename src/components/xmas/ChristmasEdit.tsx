@@ -46,7 +46,7 @@ export function ChristmasEdit() {
       <div className="container-x relative py-24 sm:py-32">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="mx-auto max-w-3xl text-center">
           <p className="eyebrow text-[#f3eee4]/60">The Christmas Colour Edit</p>
-          <h2 id="xmas-title" className="display mt-4 text-6xl sm:text-8xl">
+          <h2 id="xmas-title" className="display mt-4 text-4xl sm:text-6xl">
             Paint the <span className="text-shimmer italic">season</span> in.
           </h2>
           {/* Brush stroke that paints itself under the headline */}
@@ -80,7 +80,7 @@ export function ChristmasEdit() {
                 </svg>
               </div>
               <div className="px-1 pb-1 pt-3">
-                <p className="display text-2xl">{s.name}</p>
+                <p className="display text-lg">{s.name}</p>
                 <p className="mt-0.5 text-xs text-mute">{s.note}</p>
                 <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-mute">{s.hex}</p>
               </div>

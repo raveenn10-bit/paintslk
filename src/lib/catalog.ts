@@ -29,19 +29,20 @@ export type Collection = {
   blurb: string;
   match: string[];
   swatch: string;
+  photo?: string;
 };
 
 /** Curated shopping collections, mapped onto the original paints.lk category taxonomy. */
 export const collections: Collection[] = [
-  { slug: "interior", title: "Interior Walls", blurb: "Emulsions for living rooms, bedrooms and kitchens", match: ["Interior Wall Paint"], swatch: "#E9DCC9" },
-  { slug: "exterior", title: "Exterior Walls", blurb: "Weather-shield finishes built for monsoon rain", match: ["Exterior Wall Paint"], swatch: "#C8D6CF" },
-  { slug: "primers", title: "Primers & Undercoats", blurb: "Sealers, putty and alkali-resistant primers", match: ["Primers and Undercoats", "Primers And Other Coatings"], swatch: "#DADAD5" },
-  { slug: "wood", title: "Wood & Furniture", blurb: "Lacquers, stains, preservatives and wood putty", match: ["Wood and Furniture"], swatch: "#B9825A" },
-  { slug: "metal", title: "Metal & Railings", blurb: "Enamels and anti-corrosive coats for gates and grills", match: ["Metal Furniture & Railings"], swatch: "#3E4C59" },
-  { slug: "waterproofing", title: "Waterproofing", blurb: "Roof, slab and wall waterproofing systems", match: ["Waterproofing"], swatch: "#7FA7C4" },
+  { slug: "interior", title: "Interior Walls", blurb: "Emulsions for living rooms, bedrooms and kitchens", match: ["Interior Wall Paint"], swatch: "#E9DCC9", photo: "/images/room_bedroom.jpg" },
+  { slug: "exterior", title: "Exterior Walls", blurb: "Weather-shield finishes built for monsoon rain", match: ["Exterior Wall Paint"], swatch: "#C8D6CF", photo: "/images/banner_courtyard.jpg" },
+  { slug: "primers", title: "Primers & Undercoats", blurb: "Sealers, putty and alkali-resistant primers", match: ["Primers and Undercoats", "Primers And Other Coatings"], swatch: "#DADAD5", photo: "https://paints.lk/wp-content/uploads/2022/02/primer-paint-min.jpg" },
+  { slug: "wood", title: "Wood & Furniture", blurb: "Lacquers, stains, preservatives and wood putty", match: ["Wood and Furniture"], swatch: "#B9825A", photo: "https://paints.lk/wp-content/uploads/2022/02/waterbase-min.jpg" },
+  { slug: "metal", title: "Metal & Railings", blurb: "Enamels and anti-corrosive coats for gates and grills", match: ["Metal Furniture & Railings"], swatch: "#3E4C59", photo: "/images/banner_wood_metal.jpg" },
+  { slug: "waterproofing", title: "Waterproofing", blurb: "Roof, slab and wall waterproofing systems", match: ["Waterproofing"], swatch: "#7FA7C4", photo: "https://paints.lk/wp-content/uploads/2022/02/cementitious-waterproofing-services-500x500-1-2-e1644896720335.jpg" },
   { slug: "spray", title: "Spray Paints", blurb: "Aerosols for quick touch-ups and craft", match: ["Aerosol Spray paint"], swatch: "#D9381E" },
-  { slug: "floor-roof", title: "Floor & Roof", blurb: "Tough coatings for floors, roofs and sheets", match: ["Floor Paint", "Roofing Paints"], swatch: "#8C7B6B" },
-  { slug: "tools", title: "Tools & Sundries", blurb: "Brushes, rollers, tapes, abrasives and adhesives", match: ["Tools and Accessories", "Supplementary", "Ancillaries"], swatch: "#E7B84A" },
+  { slug: "floor-roof", title: "Floor & Roof", blurb: "Tough coatings for floors, roofs and sheets", match: ["Floor Paint", "Roofing Paints"], swatch: "#8C7B6B", photo: "/images/insp_sl_villa.jpg" },
+  { slug: "tools", title: "Tools & Sundries", blurb: "Brushes, rollers, tapes, abrasives and adhesives", match: ["Tools and Accessories", "Supplementary", "Ancillaries"], swatch: "#E7B84A", photo: "https://paints.lk/wp-content/uploads/2022/02/GettyImages-1138365767_705x550-e1644896569104.jpg" },
 ];
 
 export const brands = [

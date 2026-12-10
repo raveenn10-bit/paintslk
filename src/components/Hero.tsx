@@ -8,7 +8,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Snowfall } from "./xmas/Snowfall";
 import { FairyLights } from "./xmas/FairyLights";
 import { useChristmas } from "./xmas/Seasonal";
-import { SantaIntro } from "./xmas/SantaIntro";
 
 type Slide = {
   word: string;
@@ -110,28 +109,6 @@ export function Hero() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  // Wheel: change slide, but let the page scroll on after the last slide / before the first
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    let acc = 0;
-    let last = 0;
-    const onWheel = (e: WheelEvent) => {
-      if (window.scrollY > 4) return;
-      const d = e.deltaY > 0 ? 1 : -1;
-      if (d === 1 && index === slides.length - 1) return;
-      if (d === -1 && index === 0) return;
-      e.preventDefault();
-      const now = performance.now();
-      if (now - last > 400) acc = 0;
-      last = now;
-      acc += Math.abs(e.deltaY);
-      if (acc > 40) { acc = 0; go(d as 1 | -1); }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [go, index]);
-
   // Mouse parallax (desktop only)
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -185,7 +162,6 @@ export function Hero() {
       {xmas && (
         <>
           <Snowfall paused={!playing} density={90} className="z-[15]" />
-          <SantaIntro />
           <FairyLights bulbs={34} className="absolute inset-x-0 top-[68px] z-[25] text-white sm:top-[72px]" />
           <motion.div
             initial={{ opacity: 0, y: -12 }}
@@ -256,7 +232,7 @@ export function Hero() {
 
       {/* Bottom-left copy */}
       <div className="absolute inset-x-0 bottom-0 z-30">
-        <div className="container-x flex items-end justify-between gap-6 pb-8 sm:pb-12">
+        <div className="container-x flex items-end justify-between gap-6 pb-24 sm:pb-12">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={slide.word + "-copy"}
