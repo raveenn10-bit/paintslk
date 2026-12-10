@@ -4,6 +4,7 @@ import { ArrowUpRight, BadgeCheck, CreditCard, MessageCircle, Truck } from "luci
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
+import { ChristmasEdit } from "@/components/xmas/ChristmasEdit";
 import { bestDeals, brands, collections, inBrand, inCollection, products } from "@/lib/catalog";
 import { waLink } from "@/lib/site";
 
@@ -120,8 +121,10 @@ export default function Home() {
         </div>
       </section>
 
+      <ChristmasEdit />
+
       {/* Colour studio teaser */}
-      <section className="container-x">
+      <section className="container-x pt-20 sm:pt-28">
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-paper-2">
           <div className="grid lg:grid-cols-[1.1fr_1fr]">
             <div className="relative min-h-[320px]">

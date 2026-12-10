@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart";
+import { GiftBurst } from "./xmas/GiftBurst";
+import { useChristmas } from "./xmas/Seasonal";
 import { collections } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
@@ -25,6 +27,7 @@ export function Header() {
   const [q, setQ] = useState("");
   const pathname = usePathname();
   const router = useRouter();
+  const xmas = useChristmas();
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > (window.location.pathname === "/" ? window.innerHeight * 0.75 : 12));
@@ -51,7 +54,7 @@ export function Header() {
     <>
       <div className={`bg-ink text-paper ${home ? "hidden" : ""}`}>
         <div className="container-x flex h-9 items-center justify-between text-[12px]">
-          <p className="truncate">Island-wide delivery · Genuine stock from authorised distributors</p>
+          <p className="truncate">{xmas ? <span className="text-shimmer font-semibold">✦ Christmas offers are live · Island-wide delivery before the holidays</span> : "Island-wide delivery · Genuine stock from authorised distributors"}</p>
           <a href={site.phoneHref} className="hidden items-center gap-1.5 sm:flex hover:text-white/80">
             <Phone className="size-3.5" /> {site.phone}
           </a>
@@ -104,6 +107,7 @@ export function Header() {
 
           <button onClick={() => setOpen(true)} className={`relative ml-auto grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
             <ShoppingBag className="size-[18px]" />
+            <GiftBurst count={count} />
             {count > 0 && (
               <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1 }} className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-5 text-white">
                 {count}

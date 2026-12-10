@@ -5,6 +5,9 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { ChevronDown, ChevronUp, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Snowfall } from "./xmas/Snowfall";
+import { FairyLights } from "./xmas/FairyLights";
+import { useChristmas } from "./xmas/Seasonal";
 
 type Slide = {
   word: string;
@@ -78,6 +81,7 @@ export function Hero() {
   const root = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const slide = slides[index];
+  const xmas = useChristmas();
 
   const go = useCallback((d: 1 | -1) => {
     if (lock.current) return;
@@ -176,6 +180,21 @@ export function Hero() {
           transition={{ duration: 0.8, ease: "easeInOut" }}
         />
       </AnimatePresence>
+
+      {xmas && (
+        <>
+          <Snowfall paused={!playing} density={90} className="z-[15]" />
+          <FairyLights bulbs={34} className="absolute inset-x-0 top-[68px] z-[25] text-white sm:top-[72px]" />
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            className="absolute left-1/2 top-[118px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-md"
+          >
+            <span className="text-shimmer">✦ Merry Christmas · Festive offers island-wide ✦</span>
+          </motion.div>
+        </>
+      )}
 
       {/* Stage: headline (z-10) behind the pack (z-20) */}
       <div className="absolute inset-0 flex items-center justify-center pt-10 pb-40 md:pb-16">
