@@ -8,20 +8,22 @@ import { DealsTicker } from "@/components/LiveBits";
 import { ChristmasEdit } from "@/components/xmas/ChristmasEdit";
 import { bestDeals, brands, collections, inBrand, inCollection, products } from "@/lib/catalog";
 import { site, waLink } from "@/lib/site";
+import { T, type Key } from "@/lib/i18n";
+import { BeforeAfter } from "@/components/BeforeAfter";
 
-const perks = [
-  { icon: Truck, title: "Island-wide delivery", text: "Delivered to your door" },
-  { icon: BadgeCheck, title: "Trusted brands", text: "Dulux, Nippon, Causeway & more" },
-  { icon: CreditCard, title: "Pay in 3 with KOKO", text: "Interest-free instalments" },
-  { icon: MessageCircle, title: "WhatsApp support", text: site.phone },
+const perks: { icon: typeof Truck; title: Key; text?: Key }[] = [
+  { icon: Truck, title: "perk.1", text: "perk.1t" },
+  { icon: BadgeCheck, title: "perk.2", text: "perk.2t" },
+  { icon: CreditCard, title: "perk.3", text: "perk.3t" },
+  { icon: MessageCircle, title: "perk.4" },
 ];
 
-function Heading({ label, title, href, cta }: { label: string; title: string; href?: string; cta?: string }) {
+function Heading({ label, title, href, cta }: { label: Key; title: Key; href?: string; cta?: React.ReactNode }) {
   return (
     <Reveal className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="eyebrow text-accent">{label}</p>
-        <h2 className="display mt-2 text-3xl sm:text-5xl">{title}</h2>
+        <p className="eyebrow text-accent"><T k={label} /></p>
+        <h2 className="display mt-2 text-3xl sm:text-5xl"><T k={title} /></h2>
       </div>
       {href && (
         <Link href={href} className="group inline-flex items-center gap-1.5 text-sm font-semibold hover:text-accent">
@@ -54,8 +56,8 @@ export default function Home() {
             <div key={title} className="flex items-center gap-3 py-3 pr-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-paper-2 text-accent"><Icon className="size-5" strokeWidth={1.75} /></span>
               <div className="min-w-0">
-                <p className="text-sm font-bold">{title}</p>
-                <p className="truncate text-xs text-mute">{text}</p>
+                <p className="text-sm font-bold"><T k={title} /></p>
+                <p className="truncate text-xs text-mute">{text ? <T k={text} /> : site.phone}</p>
               </div>
             </div>
           ))}
@@ -64,7 +66,7 @@ export default function Home() {
 
       {/* Categories */}
       <section data-santa className="container-x py-16 sm:py-24">
-        <Heading label="Shop by category" title="Every wall, every finish." href="/shop" cta={`All ${products.length} products`} />
+        <Heading label="cat.label" title="cat.title" href="/shop" cta={<><T k="cat.cta" /> ({products.length})</>} />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {tiles.map((c, i) => (
             <Reveal key={c.slug} delay={(i % 3) * 0.06}>
@@ -78,7 +80,7 @@ export default function Home() {
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-6">
                   <span>
                     <span className="block text-base font-extrabold leading-tight sm:text-2xl">{c.title}</span>
-                    <span className="mt-0.5 block text-[11px] text-white/75 sm:text-xs">{c.count} products</span>
+                    <span className="mt-0.5 block text-[11px] text-white/75 sm:text-xs">{c.count} <T k="products" /></span>
                   </span>
                   <span className="hidden size-10 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-300 group-hover:-rotate-45 sm:grid">
                     <ArrowRight className="size-4" />
@@ -93,7 +95,7 @@ export default function Home() {
       {/* Deals */}
       <section data-santa className="bg-white py-16 sm:py-24">
         <div className="container-x">
-          <Heading label="Up to 60% off" title="Best prices this week" href="/shop?sort=discount" cta="All offers" />
+          <Heading label="deals.label" title="deals.title" href="/shop?sort=discount" cta={<T k="deals.cta" />} />
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
             {deals.map((p, i) => (
               <Reveal key={p.id} delay={(i % 4) * 0.06}>
@@ -108,17 +110,32 @@ export default function Home() {
         <ChristmasEdit />
       </div>
 
+      {/* Before & after */}
+      <section data-santa className="container-x pt-16 sm:pt-24">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal>
+            <BeforeAfter src="/images/insp_sl_living.jpg" alt="Living room before and after painting" colour="#B9CBB8" strength={0.5} className="aspect-[16/10]" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="eyebrow text-accent"><T k="ba.label" /></p>
+            <h2 className="display mt-2 text-3xl sm:text-5xl"><T k="ba.title" /></h2>
+            <p className="mt-4 text-ink-2"><T k="ba.text" /></p>
+            <Link href="/colour-studio" className="btn-ink mt-6"><T k="ba.cta" /></Link>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Tropical banner */}
       <section data-santa className="container-x py-16 sm:py-24">
         <Reveal className="relative overflow-hidden rounded-3xl">
           <Image src="/images/insp_sl_villa.jpg" alt="Sri Lankan villa with freshly painted exterior" fill sizes="100vw" className="object-cover" />
           <div className="relative bg-gradient-to-r from-black/75 via-black/45 to-transparent px-6 py-14 text-white sm:px-14 sm:py-24">
-            <p className="eyebrow text-white/70">Made for the tropics</p>
-            <h2 className="display mt-2 max-w-xl text-3xl sm:text-5xl">Paint that survives the monsoon.</h2>
-            <p className="mt-4 max-w-md text-sm text-white/80 sm:text-base">Weather-shield emulsions, anti-fungal finishes and complete waterproofing systems for Sri Lankan homes.</p>
+            <p className="eyebrow text-white/70"><T k="trop.label" /></p>
+            <h2 className="display mt-2 max-w-xl text-3xl sm:text-5xl"><T k="trop.title" /></h2>
+            <p className="mt-4 max-w-md text-sm text-white/80 sm:text-base"><T k="trop.text" /></p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/shop?c=exterior" className="btn bg-white text-ink hover:bg-accent hover:text-white">Exterior paints</Link>
-              <Link href="/shop?c=waterproofing" className="btn border border-white/40 hover:border-white">Waterproofing</Link>
+              <Link href="/shop?c=exterior" className="btn bg-white text-ink hover:bg-accent hover:text-white"><T k="trop.a" /></Link>
+              <Link href="/shop?c=waterproofing" className="btn border border-white/40 hover:border-white"><T k="trop.b" /></Link>
             </div>
           </div>
         </Reveal>
@@ -126,7 +143,7 @@ export default function Home() {
 
       {/* Inspiration — photos split two-up on mobile */}
       <section data-santa className="container-x pb-16 sm:pb-24">
-        <Heading label="Inspiration" title="Homes painted with Paints.lk" />
+        <Heading label="insp.label" title="insp.title" />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:grid-rows-2">
           {[
             { src: "/images/insp_sl_living.jpg", alt: "Living room in soft neutrals", cls: "col-span-2 md:row-span-2 aspect-[16/10] md:aspect-auto", label: "Living spaces", href: "/shop?c=interior" },
@@ -148,18 +165,18 @@ export default function Home() {
       {/* Brands */}
       <section data-santa className="bg-white py-16 sm:py-20">
         <div className="container-x">
-          <Heading label="Brands" title="The names painters trust" />
+          <Heading label="brands.label" title="brands.title" />
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {brands.map((b) => (
-              <Link key={b.name} href={`/shop?b=${encodeURIComponent(b.name)}`} className="group flex flex-col justify-between rounded-2xl border border-line p-5 transition-all hover:-translate-y-1 hover:border-ink hover:shadow-lg">
+              <Link key={b.name} href={`/brand/${b.slug}`} className="group flex flex-col justify-between rounded-2xl border border-line p-5 transition-all hover:-translate-y-1 hover:border-ink hover:shadow-lg">
                 <span className="text-base font-extrabold sm:text-lg">{b.name}</span>
                 <span className="mt-6 flex items-center justify-between text-xs text-mute">
-                  {products.filter((p) => inBrand(p, b.name)).length} products <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  {products.filter((p) => inBrand(p, b.name)).length} <T k="products" /> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
             <Link href="/shop" className="flex flex-col justify-between rounded-2xl bg-accent p-5 text-white transition-colors hover:bg-accent-2">
-              <span className="text-base font-extrabold sm:text-lg">View everything</span>
+              <span className="text-base font-extrabold sm:text-lg"><T k="brands.all" /></span>
               <ArrowRight className="mt-6 size-4" />
             </Link>
           </div>
@@ -171,13 +188,13 @@ export default function Home() {
         <Reveal className="relative overflow-hidden rounded-3xl">
           <Image src="/images/banner_showroom.jpg" alt="" fill sizes="100vw" className="object-cover" />
           <div className="relative bg-ink/65 px-6 py-14 text-center text-white sm:py-20">
-            <h2 className="display mx-auto max-w-2xl text-3xl sm:text-5xl">Not sure what you need?</h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm text-white/80 sm:text-base">Send us a photo of the wall on WhatsApp. We&apos;ll recommend the right primer, paint and quantity — free.</p>
+            <h2 className="display mx-auto max-w-2xl text-3xl sm:text-5xl"><T k="cta.title" /></h2>
+            <p className="mx-auto mt-4 max-w-lg text-sm text-white/80 sm:text-base"><T k="cta.text" /></p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a href={waLink("Hi Paints.lk, here is a photo of my wall. What do you recommend?")} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:bg-[#1ebe5a]">
-                <MessageCircle className="size-4" /> Chat on WhatsApp
+                <MessageCircle className="size-4" /> <T k="cta.wa" />
               </a>
-              <a href={site.phoneHref} className="btn border border-white/40 hover:border-white">Call {site.phone}</a>
+              <a href={site.phoneHref} className="btn border border-white/40 hover:border-white"><T k="cta.call" /> {site.phone}</a>
             </div>
           </div>
         </Reveal>

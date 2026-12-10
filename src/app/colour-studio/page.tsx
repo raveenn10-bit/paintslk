@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ColourStudio } from "@/components/ColourStudio";
 import { PaintCalculator } from "@/components/PaintCalculator";
 
-export const metadata: Metadata = { title: "Colour studio & paint calculator", description: "Preview wall colours on real rooms and calculate how many litres of paint you need." };
+export const metadata: Metadata = { title: "Colour studio, shade finder & paint calculator", description: "Find a shade, compare before and after on real rooms, and calculate how many litres of paint you need." };
 
 export default function Page() {
   return (

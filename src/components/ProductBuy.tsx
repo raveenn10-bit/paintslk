@@ -5,9 +5,11 @@ import { Minus, Plus } from "lucide-react";
 import { useCart } from "./cart";
 import { formatLKR, type Product, sortOptions } from "@/lib/catalog";
 import { waLink } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 
 export function ProductBuy({ p }: { p: Product }) {
   const { add } = useCart();
+  const t = useT();
   const attr = p.attrs[0];
   const opts = attr ? sortOptions(attr.options) : [];
   const [opt, setOpt] = useState(opts[0]);
@@ -48,11 +50,11 @@ export function ProductBuy({ p }: { p: Product }) {
           onClick={() => add({ id: p.id, slug: p.slug, name: p.name, image: p.images[0], option: opt, unitPrice: isBase ? p.price : p.min, priceIsFrom: variable && !isBase }, qty)}
           className="btn-ink flex-1"
         >
-          {p.inStock ? "Add to basket" : "Out of stock"}
+          {p.inStock ? t("buy.add") : "Out of stock"}
         </button>
       </div>
       <a href={waLink(`Hi Paints.lk, I'm interested in ${p.name}${opt ? ` (${opt})` : ""} × ${qty}. Is it available?`)} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3 w-full">
-        {p.inStock ? "Ask about this on WhatsApp" : "Notify me on WhatsApp"}
+        {p.inStock ? t("buy.ask") : "Notify me on WhatsApp"}
       </a>
     </div>
   );

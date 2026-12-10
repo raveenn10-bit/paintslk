@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Snowfall } from "./xmas/Snowfall";
 import { FairyLights } from "./xmas/FairyLights";
 import { useChristmas } from "./xmas/Seasonal";
+import { useT, type Key } from "@/lib/i18n";
 
 type Slide = {
   word: string;
@@ -82,6 +83,7 @@ export function Hero() {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const slide = slides[index];
   const xmas = useChristmas();
+  const t = useT();
 
   const go = useCallback((d: 1 | -1) => {
     if (lock.current) return;
@@ -232,7 +234,7 @@ export function Hero() {
 
       {/* Bottom-left copy */}
       <div className="absolute inset-x-0 bottom-0 z-30">
-        <div className="container-x flex items-end justify-between gap-6 pb-24 sm:pb-12">
+        <div className="container-x flex items-end justify-between gap-6 pb-24">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={slide.word + "-copy"}
@@ -243,10 +245,10 @@ export function Hero() {
             >
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">{slide.tag}</p>
               <div className="mt-3 flex items-center gap-4">
-                <Link href={slide.href} className="btn bg-white text-ink transition-transform hover:scale-105">Buy Now</Link>
+                <Link href={slide.href} className="btn bg-white text-ink transition-transform hover:scale-105">{t("hero.buy")}</Link>
                 <span className="text-sm font-semibold tabular-nums tracking-wide">{slide.price}</span>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/85">{slide.desc}</p>
+              <p className="mt-4 text-sm leading-relaxed text-white/85">{t(`hero.d${index}` as Key)}</p>
             </motion.div>
           </AnimatePresence>
 

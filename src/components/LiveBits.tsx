@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "motion/react";
 import { formatLKR, type Product } from "@/lib/catalog";
+import { T } from "@/lib/i18n";
 
 /** Thin brand-coloured reading progress bar at the very top. */
 export function ScrollProgress() {
@@ -27,7 +28,7 @@ export function DealsTicker({ items }: { items: Product[] }) {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#3aaa35] opacity-75" />
           <span className="relative inline-flex size-2.5 rounded-full bg-[#3aaa35]" />
         </span>
-        Live offers
+        <T k="live" />
       </div>
       <div className="relative flex-1 overflow-hidden py-3.5">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap pl-6 hover:[animation-play-state:paused]">

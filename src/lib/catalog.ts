@@ -45,15 +45,21 @@ export const collections: Collection[] = [
   { slug: "tools", title: "Tools & Sundries", blurb: "Brushes, rollers, tapes, abrasives and adhesives", match: ["Tools and Accessories", "Supplementary", "Ancillaries"], swatch: "#E7B84A", photo: "https://paints.lk/wp-content/uploads/2022/02/GettyImages-1138365767_705x550-e1644896569104.jpg" },
 ];
 
-export const brands = [
-  { name: "Nippon Paint", match: ["Nippon Paint", "Nippolac"] },
-  { name: "Dulux", match: ["Dulux"] },
-  { name: "Asian Paints Causeway", match: ["Asian Paints Causeway"] },
-  { name: "Multilac", match: ["Multilac"] },
-  { name: "Robbialac", match: ["Robbialac"] },
-  { name: "Selleys", match: ["Selleys"] },
-  { name: "JAT / Sayerlack", match: ["JAT / Sayerlack"] },
+export type Brand = { name: string; slug: string; match: string[]; inner: string; outer: string; hero?: string; blurb: string };
+
+export const brands: Brand[] = [
+  { name: "Nippon Paint", slug: "nippon-paint", match: ["Nippon Paint", "Nippolac"], inner: "#a31d27", outer: "#5b0a11", hero: "/images/hero/nippon-hero.webp", blurb: "The Coatings Expert — emulsions, enamels and Nippolac finishes with strong anti-fungal protection." },
+  { name: "Dulux", slug: "dulux", match: ["Dulux"], inner: "#2a47a6", outer: "#0e1d60", hero: "/images/hero/dulux-hero.webp", blurb: "Premium interior and exterior emulsions, Weathershield and Woodcare from one of the world's best-known paint brands." },
+  { name: "Asian Paints Causeway", slug: "asian-paints-causeway", match: ["Asian Paints Causeway"], inner: "#963220", outer: "#51150b", hero: "/images/hero/causeway-hero.webp", blurb: "Smooth, washable architectural coatings in rich earthy tones." },
+  { name: "Multilac", slug: "multilac", match: ["Multilac"], inner: "#737b3d", outer: "#393f1b", hero: "/images/hero/multilac-hero.webp", blurb: "Sri Lanka's own household paint brand — primers, emulsions and lead-safe finishes." },
+  { name: "Robbialac", slug: "robbialac", match: ["Robbialac"], inner: "#2f6f8f", outer: "#12313f", blurb: "Durable enamels, wood finishes and protective coatings." },
+  { name: "Selleys", slug: "selleys", match: ["Selleys"], inner: "#c8361c", outer: "#5e170b", blurb: "Fillers, sealants and adhesives for a perfect surface before you paint." },
+  { name: "JAT / Sayerlack", slug: "jat-sayerlack", match: ["JAT / Sayerlack"], inner: "#4a3a2c", outer: "#1c1510", blurb: "Professional wood coatings, lacquers and stains." },
 ];
+
+export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug);
+export const brandSlug = (name: string) => brands.find((b) => b.name === name)?.slug;
+
 
 export const inCollection = (p: Product, c: Collection) => p.cats.some((x) => c.match.includes(x));
 export const inBrand = (p: Product, brand: string) =>
@@ -84,4 +90,19 @@ export const displayBrand = (b: string) => (b === "Other Brands" ? "Paints.lk Se
 export function sortOptions(opts: string[]) {
   const num = (s: string) => parseFloat(s.replace(/[^0-9.]/g, "")) || 0;
   return [...opts].sort((a, b) => num(a) - num(b) || a.localeCompare(b));
+}
+
+const PAINT_COLLECTIONS = ["interior", "exterior", "wood", "metal", "floor-roof", "waterproofing"];
+
+/** "Complete the job" companions for a paint: a primer/undercoat, a roller and a brush. */
+export function bundleFor(p: Product): Product[] {
+  const c = collectionOf(p);
+  if (!c || !PAINT_COLLECTIONS.includes(c.slug)) return [];
+  const ok = (x: Product) => x.inStock && x.images.length > 0 && x.price > 0 && x.id !== p.id;
+  const sameBrandFirst = (a: Product, b: Product) => Number(b.brand === p.brand) - Number(a.brand === p.brand) || a.price - b.price;
+  const primerCats = c.slug === "wood" ? ["Wood Putty", "Wood Preservative"] : c.slug === "metal" ? ["Metal", "Anticorrosive"] : ["Wall", "Interior", "Primers and Undercoats"];
+  const primer = products.filter((x) => ok(x) && x.cats.some((k) => primerCats.includes(k))).sort(sameBrandFirst)[0];
+  const roller = products.filter((x) => ok(x) && x.cats.includes("Rollers")).sort((a, b) => a.price - b.price)[0];
+  const brush = products.filter((x) => ok(x) && x.cats.includes("Paint Brush")).sort((a, b) => a.price - b.price)[0];
+  return [primer, roller, brush].filter(Boolean) as Product[];
 }

@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
+import { LangToggle, useT, type Key } from "@/lib/i18n";
+import { WISH, useIdList } from "@/lib/lists";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart";
 import { GiftBurst } from "./xmas/GiftBurst";
@@ -12,11 +14,11 @@ import { useChristmas } from "./xmas/Seasonal";
 import { collections } from "@/lib/catalog";
 import { site, waLink } from "@/lib/site";
 
-const nav = [
-  { href: "/shop", label: "Shop all" },
-  { href: "/colour-studio", label: "Colour studio" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+const nav: { href: string; k: Key }[] = [
+  { href: "/shop", k: "nav.shop" },
+  { href: "/colour-studio", k: "nav.studio" },
+  { href: "/about", k: "nav.about" },
+  { href: "/contact", k: "nav.contact" },
 ];
 
 export function Header() {
@@ -28,6 +30,8 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const xmas = useChristmas();
+  const t = useT();
+  const wish = useIdList(WISH);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > (window.location.pathname === "/" ? window.innerHeight * 0.75 : 12));
@@ -54,7 +58,7 @@ export function Header() {
     <>
       <div className={`bg-ink text-paper ${home ? "hidden" : ""}`}>
         <div className="container-x flex h-9 items-center justify-between text-[12px]">
-          <p className="truncate">{xmas ? <span className="text-shimmer font-semibold">✦ Christmas offers are live · Island-wide delivery before the holidays</span> : "Island-wide delivery · Genuine stock from authorised distributors"}</p>
+          <p className="truncate">{xmas ? <span className="text-shimmer font-semibold">{t("top.xmas")}</span> : t("top.bar")}</p>
           <a href={site.phoneHref} className="hidden items-center gap-1.5 sm:flex hover:text-white/80">
             <Phone className="size-3.5" /> {site.phone}
           </a>
@@ -67,12 +71,12 @@ export function Header() {
         }`}
         onMouseLeave={() => setMega(false)}
       >
-        <div className="container-x flex h-[72px] items-center gap-6">
+        <div className="container-x flex h-[72px] items-center gap-2 lg:gap-3">
           <button className="grid size-11 place-items-center rounded-full lg:hidden -ml-2" onClick={() => setMenu(true)} aria-label="Open menu">
             <Menu className="size-5" />
           </button>
 
-          <Link href="/" className="shrink-0" aria-label="Paints.lk home">
+          <Link href="/" className="mr-auto shrink-0 lg:mr-0" aria-label="Paints.lk home">
             <Image src={overlay ? "/images/paints_logo_white.png" : "/images/paints_logo.png"} alt="Paints.lk — Your Painting Partner" width={638} height={174} priority className="h-9 w-auto sm:h-10" />
           </Link>
 
@@ -83,7 +87,7 @@ export function Header() {
               onClick={() => setMega((v) => !v)}
               aria-expanded={mega}
             >
-              Collections
+              {t("nav.collections")}
             </button>
             {nav.map((n) => (
               <Link
@@ -92,7 +96,7 @@ export function Header() {
                 onMouseEnter={() => setMega(false)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"} ${pathname === n.href ? "text-accent" : ""}`}
               >
-                {n.label}
+                {t(n.k)}
               </Link>
             ))}
           </nav>
@@ -108,10 +112,15 @@ export function Header() {
           <Link href="/shop" aria-label="Search products" className={`ml-auto hidden size-11 place-items-center rounded-full transition-colors lg:grid 2xl:hidden ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"}`}>
             <Search className="size-[18px]" />
           </Link>
-          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors lg:flex ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
+          <LangToggle className="hidden lg:flex" />
+          <Link href="/wishlist" aria-label={`${t("nav.wishlist")}, ${wish.ids.length}`} className={`relative hidden size-11 place-items-center rounded-full transition-colors sm:grid ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"}`}>
+            <Heart className="size-[18px]" />
+            {wish.ids.length > 0 && <span className="absolute right-0.5 top-0.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-white">{wish.ids.length}</span>}
+          </Link>
+          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors 2xl:flex ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
             <Phone className="size-4" /> WhatsApp
           </a>
-          <button onClick={() => setOpen(true)} className={`relative ml-auto grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
+          <button onClick={() => setOpen(true)} className={`relative grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
             <ShoppingBag className="size-[18px]" />
             <GiftBurst count={count} />
             {count > 0 && (
@@ -125,7 +134,7 @@ export function Header() {
         {!overlay && (
           <nav aria-label="Categories" className="border-t border-line/70">
             <div className="container-x flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <Link href="/shop" className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold hover:bg-paper-2">All products</Link>
+              <Link href="/shop" className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold hover:bg-paper-2">{t("nav.all")}</Link>
               {collections.map((c) => (
                 <Link key={c.slug} href={`/shop?c=${c.slug}`} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-2 hover:bg-paper-2 hover:text-ink">
                   <span className="size-2.5 rounded-full" style={{ background: c.swatch }} />
@@ -185,9 +194,10 @@ export function Header() {
               </form>
               <nav className="mt-4 px-5" aria-label="Mobile">
                 {nav.map((n) => (
-                  <Link key={n.href} href={n.href} className="display block border-b border-line py-3 text-xl">{n.label}</Link>
+                  <Link key={n.href} href={n.href} className="display block border-b border-line py-3 text-xl">{t(n.k)}</Link>
                 ))}
-                <p className="eyebrow mt-6 mb-2">Collections</p>
+                <LangToggle className="mt-5 w-max" />
+                <p className="eyebrow mt-6 mb-2">{t("nav.collections")}</p>
                 {collections.map((c) => (
                   <Link key={c.slug} href={`/shop?c=${c.slug}`} className="flex min-h-11 items-center gap-3 text-[15px]">
                     <span className="size-4 rounded" style={{ background: c.swatch }} /> {c.title}

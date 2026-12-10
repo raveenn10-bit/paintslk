@@ -5,7 +5,9 @@ import { ChevronRight, Droplets, ShieldCheck, Truck } from "lucide-react";
 import { ProductBuy } from "@/components/ProductBuy";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductCard } from "@/components/ProductCard";
-import { collectionOf, displayBrand, getProduct, products, related } from "@/lib/catalog";
+import { BundleBox } from "@/components/BundleBox";
+import { RecentlyViewed, TrackView, WishButton } from "@/components/Lists";
+import { brandSlug, bundleFor, collectionOf, displayBrand, getProduct, products, related } from "@/lib/catalog";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,6 +26,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const col = collectionOf(p);
   const desc = /[.!]$/.test(p.desc) || !p.desc ? p.desc : p.desc.replace(/[\s,-]+\S*$/, "") + "…";
   const rel = related(p);
+  const bundle = bundleFor(p);
+  const bslug = brandSlug(displayBrand(p.brand)) ?? brandSlug(p.brand === "Nippolac" ? "Nippon Paint" : p.brand);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -38,6 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="container-x pt-6 sm:pt-10">
+      <TrackView id={p.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-mute">
         <Link href="/" className="hover:text-ink">Home</Link><ChevronRight className="size-3" />
@@ -48,7 +53,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery images={p.images} name={p.name} discount={p.discount} />
         <div className="lg:pt-6">
-          <p className="eyebrow">{displayBrand(p.brand)} · {p.sku}</p>
+          <div className="flex items-start justify-between gap-4">
+            <p className="eyebrow">{bslug ? <Link href={`/brand/${bslug}`} className="text-accent hover:underline">{displayBrand(p.brand)}</Link> : displayBrand(p.brand)} · {p.sku}</p>
+            <WishButton id={p.id} name={p.name} className="shrink-0 ring-1 ring-line" />
+          </div>
           <h1 className="display mt-3 text-3xl sm:text-4xl">{p.name}</h1>
           <ProductBuy p={p} />
           <div className="mt-10 grid grid-cols-3 gap-3 border-y border-line py-6 text-center text-xs">
@@ -65,6 +73,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
+      {bundle.length > 0 && <BundleBox main={p} extras={bundle} />}
+
       {rel.length > 0 && (
         <section className="mt-24">
           <h2 className="display text-2xl sm:text-3xl">You may also need</h2>
@@ -73,6 +83,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
       )}
+      <RecentlyViewed exclude={p.id} />
     </div>
   );
 }

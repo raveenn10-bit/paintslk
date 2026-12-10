@@ -8,8 +8,10 @@ import { useEffect } from "react";
 import { useCart } from "./cart";
 import { formatLKR } from "@/lib/catalog";
 import { waLink } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 
 export function CartDrawer() {
+  const t = useT();
   const { lines, open, setOpen, setQty, remove, subtotal, hasEstimates, count } = useCart();
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export function CartDrawer() {
           >
             <header className="flex items-center justify-between border-b border-line px-6 py-5">
               <div>
-                <p className="eyebrow">Your basket</p>
+                <p className="eyebrow">{t("cart.title")}</p>
                 <h2 className="display text-xl">{count} {count === 1 ? "item" : "items"}</h2>
               </div>
               <button onClick={() => setOpen(false)} className="grid size-11 place-items-center rounded-full hover:bg-paper-2" aria-label="Close cart">
@@ -62,9 +64,9 @@ export function CartDrawer() {
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
                 <ShoppingBag className="size-10 text-mute" strokeWidth={1.25} />
-                <p className="display text-xl">Your basket is empty</p>
+                <p className="display text-xl">{t("cart.empty")}</p>
                 <p className="text-sm text-mute">Browse 250+ paints, primers and tools from Sri Lanka&apos;s leading brands.</p>
-                <Link href="/shop" onClick={() => setOpen(false)} className="btn-ink mt-2">Start shopping</Link>
+                <Link href="/shop" onClick={() => setOpen(false)} className="btn-ink mt-2">{t("cart.start")}</Link>
               </div>
             ) : (
               <>
@@ -97,12 +99,12 @@ export function CartDrawer() {
                 </ul>
                 <footer className="border-t border-line bg-white/60 px-6 py-5">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm text-mute">Estimated subtotal</span>
+                    <span className="text-sm text-mute">{t("cart.sub")}</span>
                     <span className="display text-xl">{formatLKR(subtotal)}</span>
                   </div>
                   {hasEstimates && <p className="mt-1 text-xs text-mute">Larger tin sizes are priced on confirmation. We&apos;ll confirm the final total on WhatsApp.</p>}
                   <a href={waLink(orderText())} target="_blank" rel="noopener noreferrer" className="btn-accent mt-4 w-full">
-                    Order on WhatsApp
+                    {t("cart.order")}
                   </a>
                   <p className="mt-3 text-center text-xs text-mute">Island-wide delivery · Pay with KOKO in 3 instalments</p>
                 </footer>

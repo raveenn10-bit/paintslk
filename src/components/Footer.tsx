@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { collections, brands } from "@/lib/catalog";
 import { site, waLink } from "@/lib/site";
+import { T } from "@/lib/i18n";
 
 export function Footer() {
   return (
@@ -14,7 +15,7 @@ export function Footer() {
       <div className="container-x py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <p className="display text-3xl sm:text-4xl">Say goodbye to the hardware queue.</p>
+            <p className="display text-3xl sm:text-4xl"><T k="f.tag" /></p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">
               Paints.lk brings Sri Lanka&apos;s trusted paint brands to your door — with honest advice, fair prices and island-wide delivery.
             </p>
@@ -24,7 +25,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <p className="eyebrow text-paper/50">Collections</p>
+            <p className="eyebrow text-paper/50"><T k="f.collections" /></p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {collections.map((c) => (
                 <li key={c.slug}><Link href={`/shop?c=${c.slug}`} className="text-paper/80 hover:text-white">{c.title}</Link></li>
@@ -32,15 +33,15 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-paper/50">Brands</p>
+            <p className="eyebrow text-paper/50"><T k="f.brands" /></p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {brands.map((b) => (
-                <li key={b.name}><Link href={`/shop?b=${encodeURIComponent(b.name)}`} className="text-paper/80 hover:text-white">{b.name}</Link></li>
+                <li key={b.name}><Link href={`/brand/${b.slug}`} className="text-paper/80 hover:text-white">{b.name}</Link></li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-paper/50">Company</p>
+            <p className="eyebrow text-paper/50"><T k="f.company" /></p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/about" className="text-paper/80 hover:text-white">About us</Link></li>
               <li><Link href="/contact" className="text-paper/80 hover:text-white">Contact</Link></li>
