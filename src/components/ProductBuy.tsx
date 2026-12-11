@@ -53,7 +53,7 @@ export function ProductBuy({ p }: { p: Product }) {
           {p.inStock ? t("buy.add") : "Out of stock"}
         </button>
       </div>
-      <a href={waLink(`Hi Paints.lk, I'm interested in ${p.name}${opt ? ` (${opt})` : ""} × ${qty}. Is it available?`)} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3 w-full">
+      <a href={waLink(`Hi Harsh Apex Projects, I'm interested in ${p.name}${opt ? ` (${opt})` : ""} × ${qty}. Is it available?`)} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3 w-full">
         {p.inStock ? t("buy.ask") : "Notify me on WhatsApp"}
       </a>
     </div>

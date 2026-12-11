@@ -14,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const b = brandBySlug((await params).slug);
-  return b ? { title: `${b.name} paints in Sri Lanka`, description: `Shop genuine ${b.name} paints and coatings online at Paints.lk with island-wide delivery.` } : {};
+  return b ? { title: `${b.name} paints in Sri Lanka`, description: `Shop genuine ${b.name} paints and coatings online at Harsh Apex Projects with island-wide delivery.` } : {};
 }
 
 export default async function BrandPage({ params }: { params: Promise<{ slug: string }> }) {

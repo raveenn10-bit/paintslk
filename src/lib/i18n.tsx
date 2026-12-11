@@ -44,7 +44,7 @@ const dict = {
   "trop.a": ["Exterior paints", "පිටත paint"],
   "trop.b": ["Waterproofing", "Waterproofing"],
   "insp.label": ["Inspiration", "අදහස්"],
-  "insp.title": ["Homes painted with Paints.lk", "Paints.lk වලින් පාට කළ නිවාස"],
+  "insp.title": ["Homes painted with Harsh Apex Projects", "Harsh Apex Projects වලින් පාට කළ නිවාස"],
   "brands.label": ["Brands", "Brands"],
   "brands.title": ["The names painters trust", "පින්තාරුකරුවන් විශ්වාස කරන නම්"],
   "brands.all": ["View everything", "සියල්ල බලන්න"],

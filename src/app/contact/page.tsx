@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site, waLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact", description: `Call or WhatsApp Paints.lk on ${site.phone}. ${site.address}.` };
+export const metadata: Metadata = { title: "Contact", description: `Call or WhatsApp Harsh Apex Projects on ${site.phone}. ${site.address}.` };
 
 export default function Contact() {
   const cards = [
-    { icon: MessageCircle, title: "WhatsApp", text: "Send photos, get quotes and order", cta: "Start chat", href: waLink("Hi Paints.lk!"), ext: true },
+    { icon: MessageCircle, title: "WhatsApp", text: "Send photos, get quotes and order", cta: "Start chat", href: waLink("Hi Harsh Apex Projects!"), ext: true },
     { icon: Phone, title: "Hotline", text: site.phone, cta: "Call now", href: site.phoneHref, ext: false },
     { icon: MapPin, title: "Visit us", text: site.address, cta: "Get directions", href: site.maps, ext: true },
     { icon: Facebook, title: "Facebook", text: "Offers and new arrivals", cta: "Follow us", href: site.facebook, ext: true },
@@ -27,7 +27,7 @@ export default function Contact() {
         ))}
       </div>
       <div className="mt-6 overflow-hidden rounded-2xl border border-line">
-        <iframe title="Paints.lk location map" src={site.mapEmbed} className="h-[360px] w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe title="Harsh Apex Projects location map" src={site.mapEmbed} className="h-[360px] w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       </div>
     </div>
   );

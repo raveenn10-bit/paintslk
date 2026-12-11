@@ -84,7 +84,7 @@ export const bestDeals = (n = 8) =>
 export const formatLKR = (v: number) =>
   "Rs " + Math.round(v).toLocaleString("en-LK", { maximumFractionDigits: 0 });
 
-export const displayBrand = (b: string) => (b === "Other Brands" ? "Paints.lk Select" : b);
+export const displayBrand = (b: string) => (b === "Other Brands" ? "Harsh Apex Select" : b);
 
 /** Sort litre / size options into a natural order (1L, 4L, 10L, 20L). */
 export function sortOptions(opts: string[]) {

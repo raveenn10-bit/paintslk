@@ -60,7 +60,7 @@ export function PaintCalculator() {
         <p className="mt-2 text-sm text-paper/70">For {Math.round(r.net)} sq ft ({r.m2.toFixed(1)} m²) of wall, {coats} coat{coats > 1 ? "s" : ""}, incl. 10% extra.</p>
         {r.packs.length > 0 && <p className="mt-6 text-sm">Suggested tins: <strong>{r.packs.join(" + ")}</strong></p>}
         <a className="btn mt-auto bg-paper pt-0 text-ink hover:bg-accent hover:text-white" style={{ marginTop: "2rem" }} target="_blank" rel="noopener noreferrer"
-          href={waLink(`Hi Paints.lk, I need about ${r.litres.toFixed(1)}L of paint for ${Math.round(r.net)} sq ft (${coats} coats). Can you recommend a product?`)}>
+          href={waLink(`Hi Harsh Apex Projects, I need about ${r.litres.toFixed(1)}L of paint for ${Math.round(r.net)} sq ft (${coats} coats). Can you recommend a product?`)}>
           Get a quote on WhatsApp
         </a>
       </div>

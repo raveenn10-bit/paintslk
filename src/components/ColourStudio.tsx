@@ -16,7 +16,7 @@ const rooms = [
 type Shade = { name: string; hex: string; family: string };
 const F = (family: string, list: [string, string][]) => list.map(([name, hex]) => ({ name, hex, family }));
 
-/** Paints.lk reference palette. Names are our own; ask us for the closest brand shade code. */
+/** Harsh Apex Projects reference palette. Names are our own; ask us for the closest brand shade code. */
 export const shades: Shade[] = [
   ...F("Whites", [["First Snow", "#F3EEE4"], ["Ivory Lace", "#EFE6D2"], ["Coconut Milk", "#F4EFE3"], ["Pearl Shell", "#EDE6DA"], ["Rice Paper", "#F1EDE4"], ["Cotton Cloud", "#F6F4EF"]]),
   ...F("Neutrals", [["Sandstone", "#D9C3A0"], ["Cinnamon Bark", "#9A5B34"], ["Teak", "#8A5A3B"], ["Clay Pot", "#B9825A"], ["Linen", "#E3D6C1"], ["Mocha", "#7B6152"]]),
@@ -46,7 +46,7 @@ export function ColourStudio() {
         <BeforeAfter src={room.src} alt={`${room.label} preview`} colour={colour.hex} strength={strength / 100} className="aspect-[16/10]" />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm"><span className="mr-2 inline-block size-3 rounded-full align-middle" style={{ background: colour.hex }} /><b>{colour.name}</b> <span className="text-mute">{colour.hex} · {colour.family}</span></p>
-          <a href={waLink(`Hi Paints.lk, which Dulux / Nippon / Causeway shade is closest to "${colour.name}" (${colour.hex})?`)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent hover:underline">Get exact brand code on WhatsApp →</a>
+          <a href={waLink(`Hi Harsh Apex Projects, which Dulux / Nippon / Causeway shade is closest to "${colour.name}" (${colour.hex})?`)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent hover:underline">Get exact brand code on WhatsApp →</a>
         </div>
       </div>
 

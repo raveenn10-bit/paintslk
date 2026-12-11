@@ -22,7 +22,7 @@ export function CartDrawer() {
 
   const orderText = () =>
     [
-      "Hello Paints.lk, I would like to order:",
+      "Hello Harsh Apex Projects, I would like to order:",
       "",
       ...lines.map((l, i) => `${i + 1}. ${l.name}${l.option ? ` (${l.option})` : ""} × ${l.qty}`),
       "",

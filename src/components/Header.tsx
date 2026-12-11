@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -9,6 +8,7 @@ import { LangToggle, useT, type Key } from "@/lib/i18n";
 import { WISH, useIdList } from "@/lib/lists";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart";
+import { Logo } from "./Logo";
 import { GiftBurst } from "./xmas/GiftBurst";
 import { useChristmas } from "./xmas/Seasonal";
 import { collections } from "@/lib/catalog";
@@ -76,8 +76,8 @@ export function Header() {
             <Menu className="size-5" />
           </button>
 
-          <Link href="/" className="mr-auto shrink-0 lg:mr-0" aria-label="Paints.lk home">
-            <Image src={overlay ? "/images/paints_logo_white.png" : "/images/paints_logo.png"} alt="Paints.lk — Your Painting Partner" width={638} height={174} priority className="h-9 w-auto sm:h-10" />
+          <Link href="/" className="mr-auto shrink-0 lg:mr-0" aria-label="Harsh Apex Projects home">
+            <Logo light={overlay} />
           </Link>
 
           <nav className={`hidden items-center gap-1 rounded-full p-1 lg:flex ${home ? "absolute left-1/2 -translate-x-1/2" : "ml-6"} ${overlay ? "border border-white/25 bg-white/10 backdrop-blur-md" : ""}`} aria-label="Main">
@@ -117,7 +117,7 @@ export function Header() {
             <Heart className="size-[18px]" />
             {wish.ids.length > 0 && <span className="absolute right-0.5 top-0.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-white">{wish.ids.length}</span>}
           </Link>
-          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${home ? "" : "2xl:flex"} ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
+          <a href={waLink("Hi Harsh Apex Projects!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${home ? "" : "2xl:flex"} ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
             <Phone className="size-4" /> WhatsApp
           </a>
           <button onClick={() => setOpen(true)} className={`relative grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
@@ -182,7 +182,7 @@ export function Header() {
               transition={{ type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.4 }}
             >
               <div className="flex items-center justify-between px-5 py-4">
-                <Image src="/images/paints_logo.png" alt="Paints.lk" width={638} height={174} className="h-8 w-auto" />
+                <Logo />
                 <button onClick={() => setMenu(false)} className="grid size-11 place-items-center rounded-full" aria-label="Close menu"><X className="size-5" /></button>
               </div>
               <form onSubmit={submit} className="px-5" role="search">

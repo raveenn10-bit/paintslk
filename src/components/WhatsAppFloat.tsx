@@ -6,10 +6,10 @@ import { T } from "@/lib/i18n";
 export function WhatsAppFloat() {
   return (
     <a
-      href={waLink("Hi Paints.lk, I have a question.")}
+      href={waLink("Hi Harsh Apex Projects, I have a question.")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Paints.lk on WhatsApp"
+      aria-label="Chat with Harsh Apex Projects on WhatsApp"
       className="group fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg shadow-black/25 transition-transform hover:scale-105 sm:pr-5"
     >
       <span aria-hidden className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366] opacity-30 [animation-duration:2.4s]" />

@@ -191,7 +191,7 @@ export default function Home() {
             <h2 className="display mx-auto max-w-2xl text-3xl sm:text-5xl"><T k="cta.title" /></h2>
             <p className="mx-auto mt-4 max-w-lg text-sm text-white/80 sm:text-base"><T k="cta.text" /></p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <a href={waLink("Hi Paints.lk, here is a photo of my wall. What do you recommend?")} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:bg-[#1ebe5a]">
+              <a href={waLink("Hi Harsh Apex Projects, here is a photo of my wall. What do you recommend?")} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:bg-[#1ebe5a]">
                 <MessageCircle className="size-4" /> <T k="cta.wa" />
               </a>
               <a href={site.phoneHref} className="btn border border-white/40 hover:border-white"><T k="cta.call" /> {site.phone}</a>

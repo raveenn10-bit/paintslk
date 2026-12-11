@@ -17,10 +17,10 @@ export function Footer() {
           <div>
             <p className="display text-3xl sm:text-4xl"><T k="f.tag" /></p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">
-              Paints.lk brings Sri Lanka&apos;s trusted paint brands to your door — with honest advice, fair prices and island-wide delivery.
+              Harsh Apex Projects brings Sri Lanka&apos;s trusted paint brands to your door — with honest advice, fair prices and island-wide delivery.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={waLink("Hi Paints.lk, I need some help choosing paint.")} target="_blank" rel="noopener noreferrer" className="btn bg-paper text-ink hover:bg-accent hover:text-white">Chat on WhatsApp</a>
+              <a href={waLink("Hi Harsh Apex Projects, I need some help choosing paint.")} target="_blank" rel="noopener noreferrer" className="btn bg-paper text-ink hover:bg-accent hover:text-white">Chat on WhatsApp</a>
               <a href={site.phoneHref} className="btn border border-paper/25 hover:border-paper">{site.phone}</a>
             </div>
           </div>
