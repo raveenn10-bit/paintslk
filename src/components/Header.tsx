@@ -80,7 +80,7 @@ export function Header() {
             <Logo light={overlay} />
           </Link>
 
-          <nav className={`hidden items-center gap-1 rounded-full p-1 lg:flex ${home ? "absolute left-1/2 -translate-x-1/2" : "ml-6"} ${overlay ? "border border-white/25 bg-white/10 backdrop-blur-md" : ""}`} aria-label="Main">
+          <nav className={`hidden items-center gap-1 rounded-full p-1 lg:flex ${home ? "absolute left-1/2 -translate-x-1/2" : "ml-6"} ${overlay ? "border border-white/25 bg-white/[0.08]" : ""}`} aria-label="Main">
             <button
               className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"} ${mega ? "bg-paper-2" : ""}`}
               onMouseEnter={() => setMega(true)}

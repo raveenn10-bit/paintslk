@@ -168,7 +168,7 @@ export function Hero() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="absolute left-1/2 top-[118px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] backdrop-blur-md sm:text-[11px]"
+            className="absolute left-1/2 top-[118px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-black/15 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] sm:text-[11px]"
           >
             <span className="text-shimmer">✦ Merry Christmas<span className="hidden sm:inline"> · Festive offers island-wide</span> ✦</span>
           </motion.div>
