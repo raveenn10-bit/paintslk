@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { ChevronDown, ChevronUp, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Snowfall } from "./xmas/Snowfall";
 import { FairyLights } from "./xmas/FairyLights";
@@ -252,29 +251,6 @@ export function Hero() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Controls */}
-          <div className="flex shrink-0 flex-col items-center gap-2.5">
-            <span className="mb-1 text-[11px] font-semibold tabular-nums tracking-widest text-white/80" aria-live="polite">
-              {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-            </span>
-            <div className="relative h-10 w-px bg-white/25" aria-hidden>
-              <motion.span className="absolute inset-x-0 top-0 bg-white" animate={{ height: `${((index + 1) / slides.length) * 100}%` }} transition={{ duration: 0.6, ease: EASE }} />
-            </div>
-            {[
-              { label: "Previous slide", icon: <ChevronUp className="size-4" />, on: () => go(-1) },
-              { label: "Next slide", icon: <ChevronDown className="size-4" />, on: () => go(1) },
-              { label: playing ? "Pause" : "Play", icon: playing ? <Pause className="size-4" /> : <Play className="size-4" />, on: () => setPlaying((p) => !p) },
-            ].map((b) => (
-              <button
-                key={b.label}
-                onClick={b.on}
-                aria-label={b.label}
-                className="grid size-11 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-md transition-colors hover:bg-white hover:text-ink"
-              >
-                {b.icon}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
     </section>
