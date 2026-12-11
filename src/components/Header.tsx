@@ -101,7 +101,7 @@ export function Header() {
             ))}
           </nav>
 
-          <form onSubmit={submit} className="ml-auto hidden w-full max-w-[240px] md:block lg:hidden 2xl:block" role="search">
+          <form onSubmit={submit} className={`ml-auto hidden w-full max-w-[240px] md:block lg:hidden ${home ? "" : "2xl:block"}`} role="search">
             <label className="relative block">
               <span className="sr-only">Search products</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-mute" />
@@ -109,7 +109,7 @@ export function Header() {
             </label>
           </form>
 
-          <Link href="/shop" aria-label="Search products" className={`ml-auto hidden size-11 place-items-center rounded-full transition-colors lg:grid 2xl:hidden ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"}`}>
+          <Link href="/shop" aria-label="Search products" className={`ml-auto hidden size-11 place-items-center rounded-full transition-colors lg:grid ${home ? "" : "2xl:hidden"} ${overlay ? "hover:bg-white/15" : "hover:bg-paper-2"}`}>
             <Search className="size-[18px]" />
           </Link>
           <LangToggle className="hidden lg:flex" />
@@ -117,7 +117,7 @@ export function Header() {
             <Heart className="size-[18px]" />
             {wish.ids.length > 0 && <span className="absolute right-0.5 top-0.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold leading-4 text-white">{wish.ids.length}</span>}
           </Link>
-          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors 2xl:flex ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
+          <a href={waLink("Hi Paints.lk!")} target="_blank" rel="noopener noreferrer" className={`hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${home ? "" : "2xl:flex"} ${overlay ? "bg-white/10 hover:bg-white/20" : "bg-[#25D366] text-white hover:bg-[#1ebe5a]"}`}>
             <Phone className="size-4" /> WhatsApp
           </a>
           <button onClick={() => setOpen(true)} className={`relative grid size-11 place-items-center rounded-full transition-colors md:ml-0 ${overlay ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-paper hover:bg-accent"}`} aria-label={`Open cart, ${count} items`}>
